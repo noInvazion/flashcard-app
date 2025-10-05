@@ -1,51 +1,24 @@
-import 'package:flashcard_app/trivia_screen.dart';
+import 'package:flashcard_app/home_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const Main());
+  runApp(MyApp());
 }
 
-class Main extends StatefulWidget {
-  const Main({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
 
   @override
-  State<Main> createState() => _MainState();
+  State<MyApp> createState() => _MyAppState();
 }
 
-class _MainState extends State<Main> {
-  String activeScreen = "home-page";
-
-  void Function()? loadNewScreen(String newScreen) {
-    setState(() {
-      activeScreen = newScreen;
-    });
-
-    
-
-  }
-
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body:Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                    "FlashCard Trivia",
-                    style: TextStyle(color: Colors.black,
-                    fontSize: 24),
-                  ),
-          
-                  SizedBox(height: 20,),
-          
-                  TextButton(onPressed: loadNewScreen("trivia-screen"), child: Text("Start Quiz")),
-              ],
-            ),
-        ),
-        ),
+      theme: ThemeData(primaryColor: Colors.amber[400]),
+      home: HomeScreen(),
     );
   }
 }
