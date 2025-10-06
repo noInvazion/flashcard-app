@@ -1,3 +1,6 @@
 class Trivia {
-  const Trivia(final question, final List<String> answers);
+  final String question;
+  final List<String> answers;
+
+  const Trivia(this.question, this.answers);
 }
