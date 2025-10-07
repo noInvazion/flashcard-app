@@ -1,6 +1,9 @@
 class Trivia {
   final String question;
   final List<String> answers;
+  final String correctAnswer;
 
-  const Trivia(this.question, this.answers);
+  Trivia(this.question, this.answers): correctAnswer = answers[0];
+  
 }
+

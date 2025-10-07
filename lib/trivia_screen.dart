@@ -1,4 +1,5 @@
 import 'package:flashcard_app/components/answer_button.dart';
+import 'package:flashcard_app/models/trivia.dart';
 import 'package:flashcard_app/result_screen.dart';
 import 'package:flutter/material.dart';
 import 'data/trivia_questions.dart';
@@ -11,9 +12,29 @@ class TriviaScreen extends StatefulWidget {
 }
 
 class _TriviaScreenState extends State<TriviaScreen> {
-  int index = 0;
+  List<Trivia> sessionQuestions = [];
+  List<int> correctIndices = [];
 
+  int index = 0;
   bool isTriviaCompleted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    setUpQuiz();
+  }
+
+  void setUpQuiz() {
+    sessionQuestions = triviaQuestions
+        .map((t) => Trivia(t.question, List<String>.from(t.answers)))
+        .toList();
+
+    sessionQuestions.shuffle();
+
+    for (var question in sessionQuestions) {
+      question.answers.shuffle();
+    }
+  }
 
   void onAnswerClicked() {
     setState(() {
@@ -31,25 +52,25 @@ class _TriviaScreenState extends State<TriviaScreen> {
       return ResultScreen();
     }
 
-    String question = triviaQuestions[index].question;
-    List answer = triviaQuestions[index].answers;
+    String question = sessionQuestions[index].question;
+    List answer = sessionQuestions[index].answers;
 
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Question
-        Text(question, style: TextStyle(fontSize: 18)),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Question
+          Text(question, style: TextStyle(fontSize: 18)),
 
-        SizedBox(height: 30),
+          SizedBox(height: 30),
 
-        // Options
-        AnswerButton(answerText: answer[0], onTap: onAnswerClicked),
-        AnswerButton(answerText: answer[1], onTap: onAnswerClicked),
-        AnswerButton(answerText: answer[2], onTap: onAnswerClicked),
-        AnswerButton(answerText: answer[3], onTap: onAnswerClicked),
+          // Options
+          AnswerButton(answerText: answer[0], onTap: onAnswerClicked),
+          AnswerButton(answerText: answer[1], onTap: onAnswerClicked),
+          AnswerButton(answerText: answer[2], onTap: onAnswerClicked),
+          AnswerButton(answerText: answer[3], onTap: onAnswerClicked),
 
-        // Previous and Next Button
-      ],
+          // Previous and Next Button
+        ],
     );
   }
 }
