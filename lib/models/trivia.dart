@@ -6,4 +6,3 @@ class Trivia {
   Trivia(this.question, this.answers): correctAnswer = answers[0];
   
 }
-
